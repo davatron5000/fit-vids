@@ -10,9 +10,13 @@ class FitVids extends HTMLElement {
       // 🔛 But not too big
       video.style.maxWidth = "100%";
       // 🪄✨ Sprinkle the magic
-      video.style.aspectRatio = `${video.getAttribute(
-        "width"
-      )} / ${video.getAttribute("height")}`;
+      const width = Number(video.getAttribute("width"));
+      const height = Number(video.getAttribute("height"));
+      if (Number.isFinite(width) && width > 0 && Number.isFinite(height) && height > 0) {
+        video.style.aspectRatio = `${width} / ${height}`;
+      } else if (getComputedStyle(video).aspectRatio === "auto") {
+        video.style.aspectRatio = "16 / 9";
+      }
       // 🐾 Leave no trace
       video.removeAttribute("height");
       video.removeAttribute("width");
