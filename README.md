@@ -29,6 +29,8 @@ Import the custom element and wrap your videos.
 </fit-vids>
 ```
 
+Embeds without usable width and height attributes default to a 16:9 aspect ratio. Set a CSS `aspect-ratio` on the iframe to use a different ratio without those attributes.
+
 ## Roadmap/Todo
 
 - [ ] Allow more/custom sources? (e.g. tiktok, etc)
